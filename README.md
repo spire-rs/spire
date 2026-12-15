@@ -1,8 +1,9 @@
 <div align="center">
 
-<img src=".github/assets/logo.png" alt="Spire" width="104" height="104" />
-
-# Spire
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-text-dark.png" />
+  <img src=".github/assets/logo-text.png" alt="Spire" width="332" height="120" />
+</picture>
 
 **The flexible crawler and scraper framework for Rust.**
 
