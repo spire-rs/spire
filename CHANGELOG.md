@@ -25,6 +25,16 @@ and this project adheres to
   Spire's timeout and default headers as well as its redirects.
 - **Breaking:** Minimum Rust version is now 1.99. Update `html-to-markdown-rs`
   to 3.22, replacing the unmaintained `astral-tl` dependency with `astral-html`.
+- **Breaking:** Update `redb`, re-exported as `spire::store::redb`, to 5.0.
+  Stores written by earlier versions still open: Spire's own tables hold no
+  types whose encoding changed. Your own tables holding `Option<&str>`,
+  `Option<String>`, `Option<bool>` or `Option<char>`, also nested in tuples,
+  now fail to open with `TableTypeMismatch`; open them as
+  `Option<Legacy<T>>` and copy the rows into a new table. A custom `Value`
+  whose encoding uses these types misreads existing tables without an error,
+  so read old data through `Legacy` and give the new encoding a new
+  `TypeName`. Calling `get` on a read-only table now needs `ReadableTable` in
+  scope.
 - **Breaking:** Handler tag backoff is now enforced by the scheduler with any
   frontier. Remove `TagBackoff`, `FrontierExt::tag_backoff`, and `Report::Backoff`.
   Fresh, deferred and host-waiting requests share one ready queue; running
