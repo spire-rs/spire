@@ -1,5 +1,6 @@
 use std::fmt;
 
+use redb::ReadableTable;
 use spire_core::Result;
 use spire_core::frontier::seed::Fingerprint;
 use spire_core::frontier::seen::SeenSet;
