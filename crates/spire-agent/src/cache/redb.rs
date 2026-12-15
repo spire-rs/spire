@@ -1,6 +1,6 @@
 use futures::future::BoxFuture;
 use spire_redb::RedbStore;
-use spire_redb::redb::{TableDefinition, TableError};
+use spire_redb::redb::{ReadableTable, TableDefinition, TableError};
 
 use super::{AgentStoreExt, Cache};
 use crate::{Error, Result};

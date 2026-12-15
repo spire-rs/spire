@@ -94,7 +94,7 @@ in a namespaced table of the crawl's store, see
 
 ```rust,no_run
 use spire::store::RedbStore;
-use spire::store::redb::{TableDefinition, TableError};
+use spire::store::redb::{ReadableTable, TableDefinition, TableError};
 
 // Namespaced and versioned, so it stays clear of the store's own tables.
 const VISITS: TableDefinition<&str, u64> = TableDefinition::new("my-app/visits/v1");
